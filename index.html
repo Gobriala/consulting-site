@@ -163,11 +163,9 @@ nav a[aria-current="true"]{color:var(--ink);border-bottom-color:var(--accent)}
 .node .k{display:block;font-family:var(--font-mono);font-size:12px;color:var(--accent);margin-bottom:2px}
 .node b{display:block;font-family:var(--font-display);font-size:18px;line-height:1.2}
 .node .d{display:block;font-size:14.5px;color:var(--muted);line-height:1.5;margin-top:6px}
-.node .rev{display:inline-block;margin-top:10px;padding:3px 10px;border:1px solid var(--accent);border-radius:999px;font-family:var(--font-mono);font-size:11.5px;letter-spacing:.04em;color:var(--accent)}
+.node .rev{display:block;margin-top:12px;padding-left:12px;border-left:3px solid var(--accent);font-size:14px;line-height:1.45;color:var(--ink)}
+.node .rev i{font-style:normal;display:inline-block;margin-right:6px;color:var(--accent);font-size:18px;line-height:1;vertical-align:-2px}
 .node.live .dot{box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent)}
-.flowbar{margin:28px 0 0}
-.replay{font-family:var(--font-mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
-.replay:hover{color:var(--ink);border-color:var(--accent)}
 /* Animation plays once when the strip scrolls into view, then stays lit. Without JS or with reduced motion, everything is shown lit. */
 .flow.armed .node{opacity:.35}
 .flow.armed .dot{background:var(--card);border-color:var(--line)}
@@ -175,12 +173,12 @@ nav a[aria-current="true"]{color:var(--ink);border-bottom-color:var(--accent)}
 .flow.go .node{animation:nodeIn .5s ease forwards;animation-delay:calc(var(--i)*var(--step))}
 .flow.go .dot{animation:dotIn .4s ease forwards;animation-delay:calc(var(--i)*var(--step))}
 .flow.go .node::after{animation:segX var(--step) linear forwards;animation-delay:calc(var(--i)*var(--step) + .3s)}
-.flow.go .rev{animation:pulse 1.4s ease;animation-delay:calc(var(--i)*var(--step) + .5s)}
+.flow.go .rev{animation:pulse .6s ease both;animation-delay:calc(var(--i)*var(--step) + .5s)}
 @keyframes nodeIn{to{opacity:1}}
 @keyframes dotIn{to{background:var(--accent);border-color:var(--accent)}}
 @keyframes segX{to{transform:scaleX(1)}}
 @keyframes segY{to{transform:scaleY(1)}}
-@keyframes pulse{0%,100%{transform:scale(1)}30%{transform:scale(1.08);background:color-mix(in srgb,var(--accent) 16%,transparent)}60%{transform:scale(1)}80%{transform:scale(1.05)}}
+@keyframes pulse{0%{opacity:.4}100%{opacity:1}}
 @media (max-width:979px){
   .steps{grid-template-columns:1fr}
   .node{padding:0 0 30px 40px}
@@ -195,8 +193,7 @@ nav a[aria-current="true"]{color:var(--ink);border-bottom-color:var(--accent)}
   .flow.armed .node{opacity:1}
   .flow.armed .dot{background:var(--accent);border-color:var(--accent)}
   .flow.armed .node::after{transform:none}
-  .replay{display:none}
-}
+  }
 </style>
 <section class="pipe flow" aria-labelledby="flow-h">
   <div class="wrap">
@@ -205,22 +202,20 @@ nav a[aria-current="true"]{color:var(--ink);border-bottom-color:var(--accent)}
       <li class="node" style="--i:0"><span class="dot" aria-hidden="true"></span><span class="k">01</span><b>Intake</b><span class="d">Requests scoped and tracked in Asana, Jira or Workfront.</span></li>
       <li class="node" style="--i:1"><span class="dot" aria-hidden="true"></span><span class="k">02</span><b>Plan</b><span class="d">Requirements, user stories and a clear timeline.</span></li>
       <li class="node" style="--i:2"><span class="dot" aria-hidden="true"></span><span class="k">03</span><b>Prepare</b><span class="d">Copy and assets annotated and submitted for review.</span></li>
-      <li class="node" style="--i:3"><span class="dot" aria-hidden="true"></span><span class="k">04</span><b>Review</b><span class="d">Medical, legal and regulatory sign-off, tracked to approval.</span><span class="rev">&#8634; Revision loop</span></li>
+      <li class="node" style="--i:3"><span class="dot" aria-hidden="true"></span><span class="k">04</span><b>Review</b><span class="d">Medical, legal and regulatory sign-off, tracked to approval.</span><span class="rev"><i aria-hidden="true">&#8634;</i>Rounds of revisions until every approver signs off</span></li>
       <li class="node" style="--i:4"><span class="dot" aria-hidden="true"></span><span class="k">05</span><b>Build and QA</b><span class="d">Built from approved copy in Webflow or a CMS, then QA, UAT and accessibility checks.</span></li>
       <li class="node" style="--i:5"><span class="dot" aria-hidden="true"></span><span class="k">06</span><b>Launch</b><span class="d">Release coordinated with UX, development and technology teams.</span></li>
       <li class="node live" style="--i:6"><span class="dot" aria-hidden="true"></span><span class="k">07</span><b>In market</b><span class="d">Hypercare and fixes, with the queue kept on schedule.</span></li>
     </ol>
-    <p class="flowbar"><button type="button" class="replay" hidden aria-label="Replay the workflow animation">Replay</button></p>
   </div>
 </section>
 <script>
 (function(){
-  var f=document.querySelector('.flow'),b=f&&f.querySelector('.replay');
-  if(!f||!b||!window.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+  var f=document.querySelector('.flow');
+  if(!f||!window.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
   f.classList.add('armed');
-  var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){f.classList.add('go');b.hidden=false;io.disconnect();}},{threshold:.4});
+  var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){f.classList.add('go');io.disconnect();}},{threshold:.4});
   io.observe(f);
-  b.addEventListener('click',function(){f.classList.remove('go');void f.offsetWidth;f.classList.add('go');});
 })();
 </script>
 
@@ -472,7 +467,7 @@ h2{font-size:18pt!important}
 h3{font-size:14pt!important}
 .pipe,.pipe .wrap{background:none}
 .pipe .wrap,.work .wrap,.tool .wrap,.contact .wrap{padding-top:16px!important;padding-bottom:16px!important}
-.steps{gap:0 10px}.replay,.flowbar{display:none}.flow.armed .node{opacity:1}.flow.armed .dot{background:var(--accent);border-color:var(--accent)}.flow.armed .node::after{transform:none}
+.steps{gap:0 10px}.flow.armed .node{opacity:1}.flow.armed .dot{background:var(--accent);border-color:var(--accent)}.flow.armed .node::after{transform:none}
 .case{padding:18px 0!important;break-inside:avoid;page-break-inside:avoid}
 .case dl{gap:12px 24px;margin-top:14px}
 h1,h2,h3,dt,.mono{break-after:avoid;page-break-after:avoid}
