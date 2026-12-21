@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Web production checklist | Anthony Gobrial</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="A reusable web production and post-production checklist, from request to live and after.">
+<style>
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:500 700;font-display:swap;src:url(fonts/bricolage-grotesque-latin-opsz-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2")}
+:root{--bg:#F2F3EF;--ink:#16202B;--muted:#56626E;--line:#D3D8D1;--accent:#C93A15;--card:#FAFAF7;--on-accent:#fff;
+--fd:"Bricolage Grotesque",system-ui,sans-serif;--fb:"IBM Plex Sans",system-ui,sans-serif;--fm:"IBM Plex Mono",ui-monospace,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#11171C;--ink:#E9ECE6;--muted:#9BA6AF;--line:#2A353D;--accent:#FF7A4D;--card:#182027;--on-accent:#11171C;color-scheme:dark}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:16.5px;line-height:1.6}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--fd);font-weight:700;line-height:1.1;letter-spacing:-.01em;margin:0}
+.mono{font-family:var(--fm);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0}
+.hide{display:none!important}
+.print-only{display:none}
+header.top{border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;min-height:64px;gap:16px}
+.brand{font-family:var(--fd);font-weight:700;font-size:20px}
+.title{padding:48px 0 20px}
+.title h1{font-size:clamp(32px,5.5vw,52px);margin:12px 0 14px}
+.title h1 em{font-style:normal;color:var(--accent)}
+.title p.lede{max-width:60ch;color:var(--muted);margin:0}
+.projbar{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;padding:8px 0 6px}
+.projbar .pick{flex:1 1 260px;min-width:220px}
+.projbar label{display:block;font-family:var(--fm);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.modes{display:flex;gap:8px}
+.modehelp{margin:6px 0 22px;color:var(--muted);font-size:14.5px}
+select{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px}
+.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px;padding:28px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.meta label{display:block;font-family:var(--fm);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+input[type=text],input[type=date],textarea{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px}
+textarea{min-height:72px;resize:vertical}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible,.item input:focus-visible+span.box{outline:3px solid var(--accent);outline-offset:2px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 0}
+.bar .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.prog{flex:1 1 220px;min-width:180px}
+.prog .t{display:flex;justify-content:space-between;font-family:var(--fm);font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.track{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.fill{height:100%;width:0;background:var(--accent);transition:width .3s}
+.btn{font-family:var(--fm);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);background:none;color:var(--ink);border-radius:999px;padding:0 18px;min-height:44px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+section.phase{padding:44px 0 8px}
+section.phase .head{display:flex;gap:18px;align-items:baseline;margin-bottom:6px}
+section.phase .n{font-family:var(--fm);font-size:14px;color:var(--accent)}
+section.phase h2{font-size:clamp(22px,3vw,30px)}
+section.phase .sub{margin:4px 0 14px 38px;color:var(--muted);max-width:62ch}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;border-top:1px solid var(--line)}
+.item{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;padding:13px 0;cursor:pointer;align-items:start}
+.item input{position:absolute;opacity:0;width:28px;height:28px;margin:0;cursor:pointer}
+.item .cell{position:relative;width:28px;height:28px}
+.box{display:block;width:22px;height:22px;margin:3px;border:2px solid var(--muted);border-radius:6px;background:var(--card)}
+.item input:checked+.box{background:var(--accent);border-color:var(--accent)}
+.item input:checked+.box::after{content:"";display:block;width:6px;height:11px;border:solid var(--on-accent);border-width:0 2.5px 2.5px 0;transform:translate(5.5px,1px) rotate(45deg)}
+.item .tx b{font-weight:400}
+.item .tx small{display:block;color:var(--muted);font-size:14.5px;line-height:1.5}
+.item.done .tx b{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+.na-btn{min-width:56px;padding:0 12px}
+.natag{display:none;font-family:var(--fm);font-size:12.5px;letter-spacing:.06em;color:var(--muted)}
+.row.na .item{cursor:default}
+.row.na .tx b{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--muted)}
+.row.na .box{opacity:.4}
+.note{margin:12px 0 0 38px}
+.note label{font-family:var(--fm);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.gate{margin:18px 0 0 38px;padding:6px 0 6px 18px;border-left:4px solid var(--accent)}
+.gate .mono{margin-bottom:2px}
+.sign{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 28px;padding:28px 0 56px;margin-top:40px;border-top:1px solid var(--line)}
+.sign label{display:block;font-family:var(--fm);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+footer{border-top:1px solid var(--line);padding:24px 0 48px;color:var(--muted);font-size:14px}
+@media (max-width:640px){.meta,.sign{grid-template-columns:1fr}section.phase .sub,.note,.gate{margin-left:0}}
+@media print{
+ :root{--bg:#fff;--ink:#16202B;--muted:#56626E;--line:#C9CFC8;--card:#fff;--accent:#C93A15;--on-accent:#fff}
+ body{font-size:11pt}.bar,.no-print,header .no-print{display:none}.wrap{max-width:none;padding:0}
+ .print-only{display:block}.row.na .natag{display:inline}
+ @page{margin:16mm}section.phase{padding-top:22px}section.phase .head{break-after:avoid}.row,.gate,.note{break-inside:avoid}
+ textarea,input[type=text],input[type=date]{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:4px 0;min-height:0;background:none}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><span class="brand">Anthony Gobrial</span><span class="mono">Web producer / web publisher</span></div></header>
+
+<main>
+<div class="wrap">
+  <div class="title">
+    <p class="mono">Production and post-production checklist</p>
+    <h1>From request to <em>live</em>, and after.</h1>
+    <p class="lede">One template for every site. Pick or start a project, choose the full or light version, tick items as they are done, mark what does not apply as N/A, then print or save a PDF for the project file.</p>
+    <p class="mono print-only" id="pm"></p>
+  </div>
+
+  <div class="projbar no-print">
+    <div class="pick"><label for="proj">Project</label><select id="proj"></select></div>
+    <button class="btn" type="button" id="newp">New project</button>
+    <button class="btn" type="button" id="delp">Delete</button>
+    <div class="modes" role="group" aria-label="Checklist version">
+      <button class="btn" type="button" data-mode="full" aria-pressed="true">Full</button>
+      <button class="btn" type="button" data-mode="light" aria-pressed="false">Light</button>
+    </div>
+  </div>
+  <p class="modehelp no-print" id="mh"></p>
+
+  <div class="meta" id="meta">
+    <div><label for="site">Site or project</label><input type="text" id="site" data-k="site" autocomplete="off"></div>
+    <div><label for="url">Page or site URL</label><input type="text" id="url" data-k="url" autocomplete="off"></div>
+    <div><label for="sponsor">Sponsor / subject matter expert</label><input type="text" id="sponsor" data-k="sponsor" autocomplete="off"></div>
+    <div><label for="ticket">Ticket or project ID</label><input type="text" id="ticket" data-k="ticket" autocomplete="off"></div>
+    <div><label for="platform">Platform (Webflow, AEM, other)</label><input type="text" id="platform" data-k="platform" autocomplete="off"></div>
+    <div><label for="launch">Target launch date</label><input type="date" id="launch" data-k="launch"></div>
+  </div>
+</div>
+
+<div class="bar no-print"><div class="wrap">
+  <div class="prog"><div class="t"><span id="pt">0 of 0 done</span><span id="pp">0%</span></div><div class="track"><div class="fill" id="pf"></div></div></div>
+  <button class="btn" type="button" id="reset">Reset</button>
+  <button class="btn primary" type="button" id="print">Print / save PDF</button>
+</div></div>
+
+<div class="wrap" id="list"></div>
+
+<div class="wrap">
+  <div class="sign">
+    <div><label for="by">Prepared by</label><input type="text" id="by" data-k="by" autocomplete="off"></div>
+    <div><label for="date">Date completed</label><input type="date" id="date" data-k="date"></div>
+    <div><label for="appr">Final sign-off</label><input type="text" id="appr" data-k="appr" autocomplete="off"></div>
+  </div>
+</div>
+</main>
+<footer><div class="wrap">Template by Anthony Gobrial. Each project is saved in this browser under its site and ticket ID. The progress bar counts the items shown in this version, minus any marked N/A. Add or remove items to fit your process.</div></footer>
+
+<script>
+(function(){
+/* Third value "f" marks an item that only appears in the full version. */
+var PHASES=[
+ {n:"01",t:"Intake and plan",s:"Know what is being asked, by whom, and by when.",items:[
+  ["Request logged with owner, due date and launch date","Asana, Jira or Workfront ticket linked above."],
+  ["Sponsor and subject matter expert named","Who answers content questions and who signs off."],
+  ["Scope and page list agreed","New pages, updates, redirects, anything retiring."],
+  ["Requirements and user stories written","","f"],
+  ["Timeline shared, with review time built in","Review rounds and approver availability are on the calendar."],
+  ["Dependencies identified","Design, copy, legal, engineering, integrations, analytics.","f"]
+ ],gate:"Gate: ready to start. Scope, owners and dates are agreed. Hold the kickoff."},
+ {n:"02",t:"Prepare content",s:"Everything that goes to review is complete, annotated and traceable.",items:[
+  ["Final copy received and version-controlled",""],
+  ["Claims, references and disclaimers annotated","Each claim linked to its source, where the content requires it."],
+  ["Design approved","Layouts for desktop, tablet and mobile.","f"],
+  ["Image, video and document assets cleared","Usage rights, alt text and captions in hand."],
+  ["Links, CTAs and forms mapped","Destinations confirmed, including tracking parameters."],
+  ["SEO basics drafted","Title, meta description, headings, URL slug.","f"]
+ ],gate:"Gate: package is complete. Submit for review."},
+ {n:"03",t:"Review and approvals",s:"Stakeholder-led. The stakeholder gets feedback from their own legal, regulatory, compliance and brand teams and returns it to us.",items:[
+  ["Content package submitted to the stakeholder","Sponsor or SME receives the full package: copy, design, annotations and sources."],
+  ["Stakeholder routes the package to their legal and compliance teams","The stakeholder owns this review, in their own system (for example Veeva Vault) or by email."],
+  ["Review deadline and number of rounds agreed in writing","Dates are on the timeline and the launch date depends on them.","f"],
+  ["Consolidated feedback received from the stakeholder","One set of comments from the stakeholder, not piecemeal from each reviewer."],
+  ["Each comment logged and resolved or answered","Nothing closed without a response."],
+  ["Revised content re-submitted until approved",""],
+  ["Final approval recorded in writing from the stakeholder","Approval ID, email or document of record saved with the project."],
+  ["Approved copy frozen, with change control","Build starts from the approved version only. Any later change is logged and goes back through review."]
+ ],gate:"Gate: no build or publish without final approval."},
+ {n:"04",t:"Build and pre-launch QA",s:"The page matches the approved version, and works.",items:[
+  ["Page built from approved copy and design","Webflow, AEM or other CMS."],
+  ["Content matches the approved version, word for word","Compared against the frozen copy."],
+  ["Links, buttons and forms tested","Including confirmation and error states."],
+  ["Cross-browser and device testing done","Current Chrome, Safari, Firefox, Edge; iOS and Android.","f"],
+  ["Accessibility checked (WCAG)","Headings, contrast, keyboard use, focus order, alt text, form labels.","f"],
+  ["Performance checked","Image sizes, load speed, no layout jumps.","f"],
+  ["SEO and metadata verified","Titles, descriptions, canonicals, social previews, redirects.","f"],
+  ["Analytics and tags verified","Events fire once, in the right place.","f"],
+  ["Privacy, cookie consent and legal footer checked","Policy links, consent banner, required disclaimers and copyright line match what was approved.","f"],
+  ["User acceptance testing completed and signed off","Sponsor or SME confirms."],
+  ["Staging or preview link shared with stakeholders","","f"]
+ ],gate:"Gate: go/no-go. QA passed, UAT signed off, rollback plan ready and the sponsor agrees on the date. Launch only on a clear go."},
+ {n:"05",t:"Launch",s:"Release is coordinated, and there is a way back.",items:[
+  ["Go-live date and time confirmed with all teams","Design, engineering, technology, content, sponsor."],
+  ["Pre-launch backup or rollback plan in place",""],
+  ["Final approval re-checked against what is being published",""],
+  ["Page published","Time and person recorded in the notes."],
+  ["Redirects and old URLs handled",""],
+  ["Search and sitemap updates submitted","If applicable.","f"],
+  ["Stakeholders told the page is live",""]
+ ]},
+ {n:"06",t:"Post-launch and hypercare",s:"Confirm what is live is right, and keep it that way.",items:[
+  ["Live page checked on desktop and mobile","Content, links, forms, images and tags."],
+  ["Analytics confirmed to be collecting",""],
+  ["Live page re-checked at 24 hours and again at one week","Links, forms, analytics, search indexing and any reported issues."],
+  ["Issues logged, prioritized and fixed","Any fix to approved content goes back through review."],
+  ["Final files and approvals archived with the project","Copy, design, approval record, this checklist."],
+  ["Handoff notes written","What was built, where it lives, who owns updates.","f"],
+  ["Lessons noted for the next release","","f"]
+ ]}
+];
+var KEY="agobrial-prod-checklist-v2",OLD="agobrial-prod-checklist-v1",BY="Anthony Gobrial";
+
+function blank(){return{id:"p"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),mode:"full",s:{by:BY}}}
+function load(){
+ var st=null;
+ try{st=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){st=null}
+ if(!st||!st.projects||!st.order||!st.order.length){
+  var p=blank();
+  try{
+   var old=JSON.parse(localStorage.getItem(OLD)||"null");
+   if(old&&typeof old==="object"){p.s=old;if(p.s.by===undefined)p.s.by=BY}
+  }catch(e){}
+  st={cur:p.id,order:[p.id],projects:{}};st.projects[p.id]=p;
+ }
+ if(!st.projects[st.cur])st.cur=st.order[0];
+ return st;
+}
+var store=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}}
+function cur(){return store.projects[store.cur]}
+function label(p){
+ var a=(p.s.site||"").trim(),b=(p.s.ticket||"").trim();
+ return a&&b?a+" \u00b7 "+b:(a||b||"Untitled project");
+}
+function esc(t){return String(t).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
+
+var list=document.getElementById("list"),totalFull=0,totalLight=0;
+PHASES.forEach(function(p,pi){
+ var sec=document.createElement("section");sec.className="phase";sec.setAttribute("aria-labelledby","ph"+pi);
+ var h='<div class="head"><span class="n">'+p.n+'</span><h2 id="ph'+pi+'">'+p.t+'</h2></div><p class="sub">'+p.s+'</p>';
+ p.items.forEach(function(it,ii){
+  var id=pi+"_"+ii,full=it[2]==="f";totalFull++;if(!full)totalLight++;
+  h+='<div class="row" data-row="'+id+'"'+(full?' data-full="1"':'')+'>'
+   +'<label class="item"><span class="cell"><input type="checkbox" data-c="c'+id+'"><span class="box" aria-hidden="true"></span></span><span class="tx"><b>'+it[0]+'</b>'+(it[1]?'<small>'+it[1]+'</small>':'')+'</span></label>'
+   +'<span class="natag" aria-hidden="true">N/A</span>'
+   +'<button type="button" class="btn na-btn no-print" data-x="x'+id+'" aria-pressed="false" aria-label="Not applicable: '+esc(it[0])+'">N/A</button></div>';
+ });
+ if(p.gate)h+='<div class="gate"><p class="mono">Checkpoint</p><div>'+p.gate.replace(/^Gate: /,'')+'</div></div>';
+ h+='<div class="note"><label for="n'+pi+'">Notes for this phase</label><textarea id="n'+pi+'" data-k="note'+pi+'"></textarea></div>';
+ sec.innerHTML=h;list.appendChild(sec);
+});
+
+var sel=document.getElementById("proj");
+function renderSel(){
+ sel.innerHTML="";
+ store.order.forEach(function(id){
+  var o=document.createElement("option");o.value=id;o.textContent=label(store.projects[id]);sel.appendChild(o);
+ });
+ sel.value=store.cur;
+}
+function paint(){
+ var p=cur(),s=p.s,light=p.mode==="light",done=0,act=0,na=0;
+ document.querySelectorAll(".row").forEach(function(r){
+  var id=r.dataset.row,hide=light&&r.dataset.full==="1";
+  var isna=!!s["x"+id],on=!!s["c"+id];
+  var cb=r.querySelector("[data-c]"),btn=r.querySelector(".na-btn"),item=r.querySelector(".item");
+  r.classList.toggle("hide",hide);
+  r.classList.toggle("na",isna);
+  cb.checked=on&&!isna;cb.disabled=isna;
+  item.classList.toggle("done",on&&!isna);
+  btn.setAttribute("aria-pressed",isna?"true":"false");
+  if(!hide){if(isna)na++;else{act++;if(on)done++}}
+ });
+ document.querySelectorAll("[data-k]").forEach(function(f){
+  if(document.activeElement!==f)f.value=s[f.dataset.k]!==undefined?s[f.dataset.k]:"";
+ });
+ document.querySelectorAll("[data-mode]").forEach(function(b){
+  b.setAttribute("aria-pressed",b.dataset.mode===p.mode?"true":"false");
+ });
+ var pct=act?Math.round(done/act*100):0;
+ document.getElementById("pt").textContent=done+" of "+act+" done"+(na?" \u00b7 "+na+" N/A":"");
+ document.getElementById("pp").textContent=pct+"%";
+ document.getElementById("pf").style.width=pct+"%";
+ document.getElementById("mh").textContent=light
+  ?"Light version, "+totalLight+" items. For small updates such as a copy fix. The heavier checks are hidden, not deleted."
+  :"Full version, "+totalFull+" items. For new pages and launches.";
+ document.getElementById("pm").textContent=(light?"Light":"Full")+" version checklist";
+}
+
+document.addEventListener("change",function(e){
+ var t=e.target;
+ if(t.dataset&&t.dataset.c){cur().s[t.dataset.c]=t.checked;save();paint()}
+});
+document.addEventListener("input",function(e){
+ var t=e.target;
+ if(t.dataset&&t.dataset.k){
+  cur().s[t.dataset.k]=t.value;save();
+  if(t.dataset.k==="site"||t.dataset.k==="ticket"){
+   var o=sel.options[sel.selectedIndex];if(o)o.textContent=label(cur());
+  }
+ }
+});
+document.addEventListener("click",function(e){
+ var b=e.target.closest&&e.target.closest("[data-x]");
+ if(b){var s=cur().s;s[b.dataset.x]=!s[b.dataset.x];save();paint();return}
+ var m=e.target.closest&&e.target.closest("[data-mode]");
+ if(m){cur().mode=m.dataset.mode;save();paint()}
+});
+sel.addEventListener("change",function(){
+ if(store.projects[sel.value]){
+  if(document.activeElement&&document.activeElement!==sel&&document.activeElement.blur)document.activeElement.blur();
+  store.cur=sel.value;save();paint();
+ }
+});
+document.getElementById("newp").addEventListener("click",function(){
+ var p=blank();store.projects[p.id]=p;store.order.push(p.id);store.cur=p.id;
+ save();renderSel();paint();document.getElementById("site").focus();
+});
+
+function armable(btn,idle,armed,action){
+ var timer=null;
+ btn.addEventListener("click",function(){
+  if(btn.dataset.arm!=="1"){
+   btn.dataset.arm="1";btn.textContent=armed;clearTimeout(timer);
+   timer=setTimeout(function(){btn.dataset.arm="";btn.textContent=idle},4000);return;
+  }
+  clearTimeout(timer);btn.dataset.arm="";btn.textContent=idle;action();
+ });
+}
+armable(document.getElementById("reset"),"Reset","Click again to clear",function(){
+ var p=cur();p.s={by:BY};save();renderSel();paint();
+});
+armable(document.getElementById("delp"),"Delete","Click again to delete",function(){
+ var id=store.cur,i=store.order.indexOf(id);
+ store.order.splice(i,1);delete store.projects[id];
+ if(!store.order.length){var p=blank();store.projects[p.id]=p;store.order.push(p.id)}
+ store.cur=store.order[Math.max(0,i-1)];
+ save();renderSel();paint();
+});
+document.getElementById("print").addEventListener("click",function(){try{window.print()}catch(e){}});
+
+renderSel();paint();
+})();
+</script>
+</body>
+</html>
