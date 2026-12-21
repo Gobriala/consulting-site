@@ -225,6 +225,42 @@ nav a[aria-current="true"]{color:var(--ink);border-bottom-color:var(--accent)}
 </script>
 
 <style>
+.how{padding:var(--sec) 0}
+.how h2{font-size:clamp(28px,4vw,40px);margin:12px 0 18px}
+.how .intro{max-width:62ch;color:var(--muted);margin:0 0 44px}
+.how .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}
+.how article{padding:26px 0;border-top:1px solid var(--line)}
+.how h3{font-size:20px;margin:0 0 8px}
+.how article p{margin:0;max-width:52ch;color:var(--muted)}
+@media (max-width:760px){.how .grid{grid-template-columns:1fr}}
+</style>
+<section class="how" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <p class="mono">How I work</p>
+    <h2 id="how-h">Careful reviews and clear handoffs keep pages accurate.</h2>
+    <p class="intro">I started in banking, working with compliance and legal teams, and carried that discipline into pharma and digital currency.</p>
+    <div class="grid">
+      <article>
+        <h3>Review protects the work</h3>
+        <p>I believe in rigorous review. Medical, legal and regulatory sign-off keeps a deliverable from creating risk for the company or for me. In pharma, I learned and followed new production processes during a change-management effort.</p>
+      </article>
+      <article>
+        <h3>One flow, start to finish</h3>
+        <p>I helped standardize how a web project moves: sponsor and subject matter expert, then the studio for design and copy, legal and compliance for review, engineers for development, and the content team to author and publish.</p>
+      </article>
+      <article>
+        <h3>Everyone on the same page</h3>
+        <p>I build strong relationships with production teams and stakeholders, so everyone agrees on what is being delivered before work starts and again before it ships.</p>
+      </article>
+      <article>
+        <h3>Checked before and after launch</h3>
+        <p>QA, UAT and accessibility checks come before release. After launch, I stay on for hypercare and fixes.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
 .work{padding:var(--sec) 0 40px}
 .work h2{font-size:clamp(30px,4.4vw,46px);margin:12px 0 20px}
 .work .intro{max-width:62ch;color:var(--muted);margin:0 0 56px}
