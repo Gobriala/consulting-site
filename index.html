@@ -152,27 +152,77 @@ nav a[aria-current="true"]{color:var(--ink);border-bottom-color:var(--accent)}
 <style>
 .pipe{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--card)}
 .pipe .wrap{padding-top:56px;padding-bottom:56px}
-.pipe .mono{margin:0 0 24px}
-.stages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 36px;margin:0;padding:0;list-style:none;counter-reset:s}
-.stages li{position:relative;padding:18px 0 0;border-top:3px solid var(--line);counter-increment:s}
-.stages li:first-child{border-top-color:var(--accent)}
-.stages li::before{content:"0" counter(s);font-family:var(--font-mono);font-size:12px;color:var(--accent);display:block;margin-bottom:4px}
-.stages b{display:block;font-family:var(--font-display);font-size:18px;line-height:1.2}
-.stages span{display:block;font-size:15px;color:var(--muted);line-height:1.5;margin-top:6px}
-@media (max-width:760px){.stages{grid-template-columns:1fr;gap:26px}.stages li{border-top:0;border-left:3px solid var(--line);padding:0 0 0 14px}.stages li:first-child{border-left-color:var(--accent)}}
+.pipe .mono{margin:0 0 32px}
+.flow{--step:1.1s}
+.steps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:0;padding:0;list-style:none}
+.node{position:relative;padding:30px 16px 0 0}
+.node .dot{position:absolute;left:0;top:0;width:16px;height:16px;border-radius:50%;border:2px solid var(--accent);background:var(--accent);z-index:1}
+.node::before,.node::after{content:"";position:absolute;left:16px;right:0;top:7px;height:2px;background:var(--line)}
+.node::after{background:var(--accent);transform-origin:left center}
+.node:last-child::before,.node:last-child::after{display:none}
+.node .k{display:block;font-family:var(--font-mono);font-size:12px;color:var(--accent);margin-bottom:2px}
+.node b{display:block;font-family:var(--font-display);font-size:18px;line-height:1.2}
+.node .d{display:block;font-size:14.5px;color:var(--muted);line-height:1.5;margin-top:6px}
+.node .rev{display:inline-block;margin-top:10px;padding:3px 10px;border:1px solid var(--accent);border-radius:999px;font-family:var(--font-mono);font-size:11.5px;letter-spacing:.04em;color:var(--accent)}
+.node.live .dot{box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent)}
+.flowbar{margin:28px 0 0}
+.replay{font-family:var(--font-mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
+.replay:hover{color:var(--ink);border-color:var(--accent)}
+/* Animation plays once when the strip scrolls into view, then stays lit. Without JS or with reduced motion, everything is shown lit. */
+.flow.armed .node{opacity:.35}
+.flow.armed .dot{background:var(--card);border-color:var(--line)}
+.flow.armed .node::after{transform:scaleX(0)}
+.flow.go .node{animation:nodeIn .5s ease forwards;animation-delay:calc(var(--i)*var(--step))}
+.flow.go .dot{animation:dotIn .4s ease forwards;animation-delay:calc(var(--i)*var(--step))}
+.flow.go .node::after{animation:segX var(--step) linear forwards;animation-delay:calc(var(--i)*var(--step) + .3s)}
+.flow.go .rev{animation:pulse 1.4s ease;animation-delay:calc(var(--i)*var(--step) + .5s)}
+@keyframes nodeIn{to{opacity:1}}
+@keyframes dotIn{to{background:var(--accent);border-color:var(--accent)}}
+@keyframes segX{to{transform:scaleX(1)}}
+@keyframes segY{to{transform:scaleY(1)}}
+@keyframes pulse{0%,100%{transform:scale(1)}30%{transform:scale(1.08);background:color-mix(in srgb,var(--accent) 16%,transparent)}60%{transform:scale(1)}80%{transform:scale(1.05)}}
+@media (max-width:979px){
+  .steps{grid-template-columns:1fr}
+  .node{padding:0 0 30px 40px}
+  .node:last-child{padding-bottom:0}
+  .node .dot{top:4px}
+  .node::before,.node::after{left:7px;right:auto;top:20px;bottom:0;width:2px;height:auto}
+  .node::after{transform-origin:center top}
+  .flow.armed .node::after{transform:scaleY(0)}
+  .flow.go .node::after{animation-name:segY}
+}
+@media (prefers-reduced-motion:reduce){
+  .flow.armed .node{opacity:1}
+  .flow.armed .dot{background:var(--accent);border-color:var(--accent)}
+  .flow.armed .node::after{transform:none}
+  .replay{display:none}
+}
 </style>
-<section class="pipe" aria-label="How a page gets live">
+<section class="pipe flow" aria-labelledby="flow-h">
   <div class="wrap">
-    <p class="mono">How a page gets live, and where I work</p>
-    <ol class="stages">
-      <li><b>Intake</b><span>Requests tracked from first ask to launch in Asana, Jira or Workfront.</span></li>
-      <li><b>Build</b><span>Pages specified and prepared for publishing in Webflow or an enterprise CMS from approved copy.</span></li>
-      <li><b>QA and access</b><span>Cross-browser and device checks, UAT and accessibility (WCAG).</span></li>
-      <li><b>Review</b><span>Annotated assets through medical, legal and regulatory approval.</span></li>
-      <li><b>Launch</b><span>Release, hypercare and fixes, with the queue kept on schedule.</span></li>
+    <p class="mono" id="flow-h">How a page gets live, from request to market</p>
+    <ol class="steps">
+      <li class="node" style="--i:0"><span class="dot" aria-hidden="true"></span><span class="k">01</span><b>Intake</b><span class="d">Requests scoped and tracked in Asana, Jira or Workfront.</span></li>
+      <li class="node" style="--i:1"><span class="dot" aria-hidden="true"></span><span class="k">02</span><b>Plan</b><span class="d">Requirements, user stories and a clear timeline.</span></li>
+      <li class="node" style="--i:2"><span class="dot" aria-hidden="true"></span><span class="k">03</span><b>Prepare</b><span class="d">Copy and assets annotated and submitted for review.</span></li>
+      <li class="node" style="--i:3"><span class="dot" aria-hidden="true"></span><span class="k">04</span><b>Review</b><span class="d">Medical, legal and regulatory sign-off, tracked to approval.</span><span class="rev">&#8634; Revision loop</span></li>
+      <li class="node" style="--i:4"><span class="dot" aria-hidden="true"></span><span class="k">05</span><b>Build and QA</b><span class="d">Built from approved copy in Webflow or a CMS, then QA, UAT and accessibility checks.</span></li>
+      <li class="node" style="--i:5"><span class="dot" aria-hidden="true"></span><span class="k">06</span><b>Launch</b><span class="d">Release coordinated with UX, development and technology teams.</span></li>
+      <li class="node live" style="--i:6"><span class="dot" aria-hidden="true"></span><span class="k">07</span><b>In market</b><span class="d">Hypercare and fixes, with the queue kept on schedule.</span></li>
     </ol>
+    <p class="flowbar"><button type="button" class="replay" hidden aria-label="Replay the workflow animation">Replay</button></p>
   </div>
 </section>
+<script>
+(function(){
+  var f=document.querySelector('.flow'),b=f&&f.querySelector('.replay');
+  if(!f||!b||!window.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+  f.classList.add('armed');
+  var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){f.classList.add('go');b.hidden=false;io.disconnect();}},{threshold:.4});
+  io.observe(f);
+  b.addEventListener('click',function(){f.classList.remove('go');void f.offsetWidth;f.classList.add('go');});
+})();
+</script>
 
 <style>
 .work{padding:var(--sec) 0 40px}
@@ -386,7 +436,7 @@ h2{font-size:18pt!important}
 h3{font-size:14pt!important}
 .pipe,.pipe .wrap{background:none}
 .pipe .wrap,.work .wrap,.tool .wrap,.contact .wrap{padding-top:16px!important;padding-bottom:16px!important}
-.stages{gap:0 14px}
+.steps{gap:0 10px}.replay,.flowbar{display:none}.flow.armed .node{opacity:1}.flow.armed .dot{background:var(--accent);border-color:var(--accent)}.flow.armed .node::after{transform:none}
 .case{padding:18px 0!important;break-inside:avoid;page-break-inside:avoid}
 .case dl{gap:12px 24px;margin-top:14px}
 h1,h2,h3,dt,.mono{break-after:avoid;page-break-after:avoid}
