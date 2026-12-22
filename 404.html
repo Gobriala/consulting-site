@@ -29,12 +29,8 @@ header .wrap{display:flex;align-items:center;min-height:73px}
 .brand{font-family:var(--font-display);font-weight:700;font-size:20px;text-decoration:none;padding:8px 0}
 main{flex:1;display:flex;align-items:center}
 .mono{font-family:var(--font-mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 18px}
-.err{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;margin:0 0 14px}
-@media (max-width:640px){.err{margin-bottom:20px}}
-.err b{font-family:var(--font-display);font-weight:700;font-size:clamp(28px,3.8vw,40px);line-height:1.1;color:var(--accent)}
-.err .mono{margin:0}
-h1{font-family:var(--font-display);font-weight:700;line-height:1.05;margin:0 0 20px;font-size:clamp(40px,7vw,76px);text-wrap:balance;max-width:14ch}
-h1 em{font-style:normal;color:var(--accent)}
+.big{font-family:var(--font-display);font-weight:700;font-size:clamp(120px,17vw,200px);line-height:.85;letter-spacing:-.03em;color:var(--accent);margin:0 0 22px -.012em}
+h1{font-family:var(--font-display);font-weight:700;line-height:1.05;margin:0 0 10px;font-size:clamp(30px,4.2vw,48px);text-wrap:balance}
 p.lede{max-width:52ch;color:var(--muted);margin:0 0 32px}
 .row{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 22px;border-radius:999px;border:1.5px solid var(--ink);font-family:var(--font-display);font-weight:700;font-size:16px;text-decoration:none}
@@ -48,11 +44,12 @@ footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-s
 .stage{position:relative;display:block;width:100%;height:182px;padding:0;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:none;color:var(--ink);cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .stage:hover{border-color:var(--accent)}
 .stage.playing{touch-action:none}
-.show{position:relative;height:182px;margin:0 0 12px}
-.stage canvas,.show canvas{position:absolute;inset:0;width:100%;height:100%}
+.show{position:relative;height:166px;margin:0 0 4px;overflow:hidden}
+.stage canvas,.show canvas{position:absolute;top:0;left:0;width:100%;height:182px}
 .stage .msg{position:absolute;left:0;right:0;top:22px;padding:0 16px;font-family:var(--font-display);font-weight:700;font-size:17px;line-height:1.35}
 .game .score{margin:10px 0 0;font-family:var(--font-mono);font-size:13px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (max-width:640px){.big{margin-bottom:0}}
 @media (min-width:1040px){.withgame{display:grid;grid-template-columns:540px minmax(0,1fr);gap:0 48px;align-items:center}.withgame .game{margin-top:0}}
 </style>
 </head>
@@ -60,10 +57,11 @@ footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-s
 <header><div class="wrap"><a class="brand" href="/">Anthony Gobrial</a></div></header>
 <main>
   <div class="wrap section" id="page">
-    <div class="show" id="show" aria-hidden="true" hidden></div>
     <div>
-    <p class="err"><b>Error 404</b> <span class="mono">Not approved for launch</span></p>
-    <h1>This page didn't make it <em>live</em>.</h1>
+    <p class="big"><span class="sr">Error </span>404</p>
+    <div class="show" id="show" aria-hidden="true" hidden></div>
+    <h1>This page didn't make it live.</h1>
+    <p class="mono">Not approved for launch</p>
     <p class="lede">The link may be old, or the page may have moved when the site was rebuilt. The pages that did pass review are on the home page.</p>
     <div class="row">
       <a class="btn primary" href="/">Back to the portfolio</a>
