@@ -49,7 +49,7 @@ footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-s
 .stage .msg{position:absolute;left:0;right:0;top:22px;padding:0 16px;font-family:var(--font-display);font-weight:700;font-size:17px;line-height:1.35}
 .game .score{margin:10px 0 0;font-family:var(--font-mono);font-size:13px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media (max-width:640px){.big{margin-bottom:0}}
+@media (max-width:640px){.big{margin-bottom:12px}}
 @media (min-width:1040px){.withgame{display:grid;grid-template-columns:540px minmax(0,1fr);gap:0 48px;align-items:center}.withgame .game{margin-top:0}}
 </style>
 </head>
@@ -86,7 +86,7 @@ footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-s
 var $=function(id){return document.getElementById(id)};
 var stage=$("stage"),cv=$("cv"),ctx=cv.getContext&&cv.getContext("2d");
 if(!ctx)return;
-var GOAL=10,H=180,GROUND=146,PX=36,PW=26,PH=34,GRAV=2100,JUMP=640;
+var GOAL=10,H=180,GROUND=146,PX=36,PW=26,PH=34,GRAV=2100,JUMP=640,HOP=540; /* HOP: the lower jump on phones, clear of the 404 above */
 var NOTES=["Typo","Legal","Edits","TBD","Bug","Alt?","v27"];
 var calm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
 var phone=window.matchMedia?matchMedia("(max-width:640px)"):{matches:false},shown=false;
@@ -169,7 +169,7 @@ function demo(dt){
  if(wait<=0&&made<3){notes.push({t:NOTES[made],x:W+10,w:NOTES[made].length*8+12,h:32});made++;wait=1}
  notes.forEach(function(n){
   n.x-=v*dt;
-  if(!n.ok&&(n.x-PX-PW)/v<=(2*JUMP/GRAV-(n.w+PW)/v)/2){n.ok=true;jump()}
+  if(!n.ok&&(n.x-PX-PW)/v<=(2*HOP/GRAV-(n.w+PW)/v)/2){n.ok=true;vy=HOP}
  });
  notes=notes.filter(function(n){return n.x+n.w>0});
  if(made===3&&!notes.length)state="done";
