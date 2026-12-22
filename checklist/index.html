@@ -35,7 +35,7 @@ header.top .wrap{display:flex;justify-content:space-between;align-items:center;m
 .title p.lede{max-width:60ch;color:var(--muted);margin:0}
 .projbar{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;padding:8px 0 6px}
 .projbar .pick{flex:1 1 260px;min-width:220px}
-.projbar label{display:block;font-family:var(--fm);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.projbar label,.projbar .lab{display:block;font-family:var(--fm);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
 .modes{display:flex;gap:8px}
 .modehelp{margin:6px 0 22px;color:var(--muted);font-size:14.5px}
 select{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px}
@@ -109,10 +109,10 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px;color:var(--muted);f
     <div class="pick"><label for="proj">Project</label><select id="proj"></select></div>
     <button class="btn" type="button" id="newp">New project</button>
     <button class="btn" type="button" id="delp">Delete</button>
-    <div class="modes" role="group" aria-label="Checklist version">
+    <div><span class="lab" aria-hidden="true">Version</span><div class="modes" role="group" aria-label="Checklist version">
       <button class="btn" type="button" data-mode="full" aria-pressed="true">Full</button>
       <button class="btn" type="button" data-mode="light" aria-pressed="false">Light</button>
-    </div>
+    </div></div>
   </div>
   <p class="modehelp no-print" id="mh"></p>
 
