@@ -228,6 +228,9 @@ nav a[aria-current="true"]{color:var(--ink);border-bottom-color:var(--accent)}
 .how h3{font-size:20px;margin:0 0 8px}
 .how article p{margin:0;max-width:52ch;color:var(--muted)}
 @media (max-width:760px){.how .grid{grid-template-columns:1fr}}
+.how .mytool{margin-top:48px;padding:4px 0 4px 20px;border-left:4px solid var(--accent)}
+.how .mytool h3{font-size:20px;margin:8px 0 8px}
+.how .mytool p:not(.mono){max-width:62ch;margin:0 0 20px;color:var(--muted)}
 </style>
 <section class="how" id="how" aria-labelledby="how-h">
   <div class="wrap">
@@ -251,6 +254,12 @@ nav a[aria-current="true"]{color:var(--ink);border-bottom-color:var(--accent)}
         <h3>Checked before and after launch</h3>
         <p>QA, UAT and accessibility checks come before release. After launch, I stay on for hypercare and fixes.</p>
       </article>
+    </div>
+    <div class="mytool">
+      <p class="mono">A tool I built</p>
+      <h3>A production checklist for every page</h3>
+      <p>A reusable checklist that follows a page from request to live and after. It has six phases and four checkpoints, a lighter version for small updates, and a way to mark any item as not applicable. Each project saves in your own browser, and you can print it to PDF for the project file.</p>
+      <a class="btn" href="/checklist/">Open the checklist</a>
     </div>
   </div>
 </section>

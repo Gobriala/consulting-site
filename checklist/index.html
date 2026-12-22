@@ -5,12 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Web production checklist | Anthony Gobrial</title>
 <meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
 <meta name="description" content="A reusable web production and post-production checklist, from request to live and after.">
 <style>
-@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:500 700;font-display:swap;src:url(fonts/bricolage-grotesque-latin-opsz-normal.woff2) format("woff2")}
-@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:500 700;font-display:swap;src:url(/fonts/bricolage-grotesque-latin-opsz-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2")}
 :root{--bg:#F2F3EF;--ink:#16202B;--muted:#56626E;--line:#D3D8D1;--accent:#C93A15;--card:#FAFAF7;--on-accent:#fff;
 --fd:"Bricolage Grotesque",system-ui,sans-serif;--fb:"IBM Plex Sans",system-ui,sans-serif;--fm:"IBM Plex Mono",ui-monospace,monospace;color-scheme:light}
 @media (prefers-color-scheme:dark){:root{--bg:#11171C;--ink:#E9ECE6;--muted:#9BA6AF;--line:#2A353D;--accent:#FF7A4D;--card:#182027;--on-accent:#11171C;color-scheme:dark}}
@@ -25,6 +27,8 @@ h1,h2,h3{font-family:var(--fd);font-weight:700;line-height:1.1;letter-spacing:-.
 header.top{border-bottom:1px solid var(--line)}
 header.top .wrap{display:flex;justify-content:space-between;align-items:center;min-height:64px;gap:16px}
 .brand{font-family:var(--fd);font-weight:700;font-size:20px}
+.back{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.back:hover{color:var(--ink)}
 .title{padding:48px 0 20px}
 .title h1{font-size:clamp(32px,5.5vw,52px);margin:12px 0 14px}
 .title h1 em{font-style:normal;color:var(--accent)}
@@ -89,7 +93,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px;color:var(--muted);f
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><span class="brand">Anthony Gobrial</span><span class="mono">Web producer / web publisher</span></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="/" style="text-decoration:none;color:inherit">Anthony Gobrial</a><a class="mono back" href="/">Back to portfolio</a></div></header>
 
 <main>
 <div class="wrap">
