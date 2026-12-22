@@ -81,6 +81,7 @@ section.phase .sub{margin:4px 0 14px 38px;color:var(--muted);max-width:62ch}
 .sign{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 28px;padding:28px 0 56px;margin-top:40px;border-top:1px solid var(--line)}
 .sign label{display:block;font-family:var(--fm);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
 footer{border-top:1px solid var(--line);padding:24px 0 48px;color:var(--muted);font-size:14px}
+@media (max-width:640px){.bar .wrap{flex-wrap:nowrap;gap:10px}.bar .prog{flex:1 1 0;min-width:0}.bar .btn{padding:0 14px;max-width:120px;line-height:1.2}.bar .wide,#pp{display:none}}
 @media (max-width:640px){.meta,.sign{grid-template-columns:1fr}section.phase .sub,.note,.gate{margin-left:0}}
 @media print{
  :root{--bg:#fff;--ink:#16202B;--muted:#56626E;--line:#C9CFC8;--card:#fff;--accent:#C93A15;--on-accent:#fff}
@@ -128,7 +129,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px;color:var(--muted);f
 <div class="bar no-print"><div class="wrap">
   <div class="prog"><div class="t"><span id="pt">0 of 0 done</span><span id="pp">0%</span></div><div class="track"><div class="fill" id="pf"></div></div></div>
   <button class="btn" type="button" id="reset">Reset</button>
-  <button class="btn primary" type="button" id="print">Print / save PDF</button>
+  <button class="btn primary" type="button" id="print">Print<span class="wide"> / save PDF</span></button>
 </div></div>
 
 <div class="wrap" id="list"></div>
