@@ -94,8 +94,10 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px;color:var(--muted);f
  header.top .wrap{min-height:0;padding-bottom:8px}
  .title{padding:18px 0 14px}.title h1{font-size:26pt;margin:6px 0 8px}
  .meta{gap:10px 28px;padding:14px 0}
- .item{padding:7px 0}.item .tx small{font-size:9.5pt;line-height:1.4}
+ .item{padding:5px 0}.item .tx small{font-size:9.5pt;line-height:1.4}
  section.phase{padding-top:18px}section.phase h2{font-size:17pt}
+ /* Safari ignores break-after:avoid, so the heading reserves room for its intro line and first item. */
+ section.phase .head{break-inside:avoid;padding-bottom:140px;margin-bottom:-134px}
  section.phase .sub{margin-bottom:8px;break-after:avoid}
  .gate{margin-top:10px;break-before:avoid}
  input[type=text],input[type=date]{height:30px}
