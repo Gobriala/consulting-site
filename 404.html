@@ -105,6 +105,10 @@ function size(){
 }
 function speed(){return state==="demo"?300:230+cleared*11}
 function line(x1,y1,x2,y2,c,w){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()}
+function mouth(inset,ends,bend,c,w){
+ ctx.strokeStyle=c;ctx.lineWidth=w;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(PX+inset,ends);
+ ctx.quadraticCurveTo(PX+PW/2,bend,PX+PW-inset,ends);ctx.stroke();ctx.lineCap="butt";
+}
 function draw(){
  ctx.clearRect(0,0,W,H);
  line(0,GROUND+.5,W,GROUND+.5,col.muted,1);
@@ -122,8 +126,11 @@ function draw(){
  ctx.beginPath();ctx.moveTo(PX,t);ctx.lineTo(PX+PW-8,t);ctx.lineTo(PX+PW,t+8);ctx.lineTo(PX+PW,b);ctx.lineTo(PX,b);ctx.closePath();ctx.fill();ctx.stroke();
  ctx.beginPath();ctx.moveTo(PX+PW-8,t);ctx.lineTo(PX+PW-8,t+8);ctx.lineTo(PX+PW,t+8);ctx.stroke();
  if(state==="lost"){[9,17].forEach(function(e){line(PX+e-2,t+10,PX+e+2,t+14,col.ink,1.5);line(PX+e+2,t+10,PX+e-2,t+14,col.ink,1.5)})}
- else{ctx.fillStyle=col.ink;ctx.fillRect(PX+8,t+10,3,4);ctx.fillRect(PX+16,t+10,3,4)}
- line(PX+6,t+20,PX+PW-6,t+20,state==="won"||state==="done"?col.accent:col.muted,2);
+ else{ctx.fillStyle=col.ink;var ey=state==="done"?t+8:t+10;ctx.fillRect(PX+8,ey,3,4);ctx.fillRect(PX+16,ey,3,4)}
+ /* On phones it smiles until it runs out of page, then gets a huge frown. */
+ if(state==="done")mouth(4,t+25,t+10,col.accent,3);
+ else if(phone.matches)mouth(6,t+17,t+27,col.ink,2);
+ else line(PX+6,t+20,PX+PW-6,t+20,state==="won"?col.accent:col.muted,2);
 }
 function show(msg,label){
  $("msg").textContent=msg;$("score").textContent=cleared+" of "+GOAL+" cleared";
