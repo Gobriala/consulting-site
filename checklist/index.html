@@ -102,6 +102,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px;color:var(--muted);f
  .gate{margin-top:10px;break-before:avoid}
  input[type=text],input[type=date]{height:30px}
  input::-webkit-calendar-picker-indicator{display:none}
+ input.nodate{color:transparent}input.nodate::-webkit-datetime-edit{visibility:hidden}
  textarea{height:auto!important;min-height:44px;field-sizing:content;resize:none;overflow:visible}
  .sign{margin-top:20px;padding:16px 0 20px;break-inside:avoid}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -271,6 +272,10 @@ function renderSel(){
  });
  sel.value=store.cur;
 }
+/* Safari shows today's date in an empty date field. Mark empty ones so they print as a blank line. */
+function markDates(){
+ document.querySelectorAll("input[type=date]").forEach(function(f){f.classList.toggle("nodate",!f.value)});
+}
 function paint(){
  var p=cur(),s=p.s,light=p.mode==="light",done=0,act=0,na=0;
  document.querySelectorAll(".row").forEach(function(r){
@@ -298,6 +303,7 @@ function paint(){
   ?"Light version, "+totalLight+" items. For small updates such as a copy fix. The heavier checks are hidden, not deleted."
   :"Full version, "+totalFull+" items. For new pages and launches.";
  document.getElementById("pm").textContent=(light?"Light":"Full")+" version checklist";
+ markDates();
 }
 
 document.addEventListener("change",function(e){
@@ -307,7 +313,7 @@ document.addEventListener("change",function(e){
 document.addEventListener("input",function(e){
  var t=e.target;
  if(t.dataset&&t.dataset.k){
-  cur().s[t.dataset.k]=t.value;save();
+  cur().s[t.dataset.k]=t.value;save();markDates();
   if(t.dataset.k==="site"||t.dataset.k==="ticket"){
    var o=sel.options[sel.selectedIndex];if(o)o.textContent=label(cur());
   }
