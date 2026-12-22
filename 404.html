@@ -29,6 +29,9 @@ header .wrap{display:flex;align-items:center;min-height:73px}
 .brand{font-family:var(--font-display);font-weight:700;font-size:20px;text-decoration:none;padding:8px 0}
 main{flex:1;display:flex;align-items:center}
 .mono{font-family:var(--font-mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 18px}
+.err{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px;margin:0 0 14px}
+.err b{font-family:var(--font-display);font-weight:700;font-size:clamp(28px,3.8vw,40px);line-height:1.1;color:var(--accent)}
+.err .mono{margin:0}
 h1{font-family:var(--font-display);font-weight:700;line-height:1.05;margin:0 0 20px;font-size:clamp(40px,7vw,76px);text-wrap:balance;max-width:14ch}
 h1 em{font-style:normal;color:var(--accent)}
 p.lede{max-width:52ch;color:var(--muted);margin:0 0 32px}
@@ -44,7 +47,7 @@ footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-s
 <header><div class="wrap"><a class="brand" href="/">Anthony Gobrial</a></div></header>
 <main>
   <div class="wrap section">
-    <p class="mono">Error 404 / Not approved for launch</p>
+    <p class="err"><b>Error 404</b> <span class="mono">Not approved for launch</span></p>
     <h1>This page didn't make it <em>live</em>.</h1>
     <p class="lede">The link may be old, or the page may have moved when the site was rebuilt. The pages that did pass review are on the home page.</p>
     <div class="row">
