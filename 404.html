@@ -19,6 +19,8 @@
   --font-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;color-scheme:light}
 @media (prefers-color-scheme:dark){:root{--bg:#11171C;--ink:#E9ECE6;--muted:#9BA6AF;--line:#2A353D;--accent:#FF7A4D;--on-accent:#11171C;color-scheme:dark}}
 *{box-sizing:border-box}
+/* Stop iPhone Safari enlarging paragraphs in landscape. Pinch and page zoom still work. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
@@ -29,8 +31,8 @@ header .wrap{display:flex;align-items:center;min-height:73px}
 .brand{font-family:var(--font-display);font-weight:700;font-size:20px;text-decoration:none;padding:8px 0}
 main{flex:1;display:flex;align-items:center}
 .mono{font-family:var(--font-mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 18px}
-h1{font-family:var(--font-display);font-weight:700;line-height:1.05;margin:0 0 20px;font-size:clamp(40px,7vw,76px);text-wrap:balance;max-width:14ch}
-h1 em{font-style:normal;color:var(--accent)}
+.big{font-family:var(--font-display);font-weight:700;font-size:clamp(120px,17vw,200px);line-height:.85;letter-spacing:-.03em;color:var(--accent);margin:0 0 22px -.012em}
+h1{font-family:var(--font-display);font-weight:700;line-height:1.05;margin:0 0 10px;font-size:clamp(30px,4.2vw,48px);text-wrap:balance}
 p.lede{max-width:52ch;color:var(--muted);margin:0 0 32px}
 .row{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 22px;border-radius:999px;border:1.5px solid var(--ink);font-family:var(--font-display);font-weight:700;font-size:16px;text-decoration:none}
@@ -38,22 +40,198 @@ p.lede{max-width:52ch;color:var(--muted);margin:0 0 32px}
 .btn:hover{border-color:var(--accent)}
 .section{padding-top:56px;padding-bottom:56px}
 footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-size:14px}
+.game{margin-top:48px;max-width:720px}
+.game h2{font-family:var(--font-display);font-weight:700;font-size:22px;line-height:1.2;margin:0 0 6px}
+.game p{margin:0 0 14px;color:var(--muted)}
+.stage{position:relative;display:block;width:100%;height:182px;padding:0;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:none;color:var(--ink);cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.stage:hover{border-color:var(--accent)}
+.stage.playing{touch-action:none}
+.show{position:relative;height:166px;margin:0 0 4px;overflow:hidden}
+.stage canvas,.show canvas{position:absolute;top:0;left:0;width:100%;height:182px}
+.stage .msg{position:absolute;left:0;right:0;top:22px;padding:0 16px;font-family:var(--font-display);font-weight:700;font-size:17px;line-height:1.35}
+.game .score{margin:10px 0 0;font-family:var(--font-mono);font-size:13px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (max-width:640px){.big{margin-bottom:12px}}
+@media (min-width:1040px){.withgame{display:grid;grid-template-columns:540px minmax(0,1fr);gap:0 48px;align-items:center}.withgame .game{margin-top:0}}
 </style>
 </head>
 <body>
 <header><div class="wrap"><a class="brand" href="/">Anthony Gobrial</a></div></header>
 <main>
-  <div class="wrap section">
-    <p class="mono">Error 404 / Not approved for launch</p>
-    <h1>This page didn't make it <em>live</em>.</h1>
+  <div class="wrap section" id="page">
+    <div>
+    <p class="big"><span class="sr">Error </span>404</p>
+    <div class="show" id="show" aria-hidden="true" hidden></div>
+    <h1>This page didn't make it live.</h1>
+    <p class="mono">Not approved for launch</p>
     <p class="lede">The link may be old, or the page may have moved when the site was rebuilt. The pages that did pass review are on the home page.</p>
     <div class="row">
       <a class="btn primary" href="/">Back to the portfolio</a>
       <a class="btn" href="/#work">See the work</a>
       <a class="btn" href="mailto:tonygobrial@gmail.com">Email me</a>
     </div>
+    </div>
+    <section class="game" id="game" aria-labelledby="game-h" hidden>
+      <h2 id="game-h">Help this page go live</h2>
+      <p id="game-how">Jump over 10 review notes. Press Space, or tap the game.</p>
+      <button class="stage" id="stage" type="button" aria-describedby="game-how"><canvas id="cv" aria-hidden="true"></canvas><span class="msg" id="msg">Press Space or tap to play</span></button>
+      <p class="score" id="score">0 of 10 cleared</p>
+      <p class="sr" id="say" role="status"></p>
+    </section>
   </div>
 </main>
 <footer><div class="wrap">Anthony Gobrial, web producer / web publisher</div></footer>
+<script>
+/* A small jumping game. Phones get a short animation of it instead, which stops by itself in under 5 seconds.
+   With reduced motion on, nothing moves until someone starts the game, and phones show a still picture. */
+(function(){
+var $=function(id){return document.getElementById(id)};
+var stage=$("stage"),cv=$("cv"),ctx=cv.getContext&&cv.getContext("2d");
+if(!ctx)return;
+var GOAL=10,H=180,GROUND=146,PX=36,PW=26,PH=34,GRAV=2100,JUMP=640,HOP=540; /* HOP: the lower jump on phones, clear of the 404 above */
+var NOTES=["Typo","Legal","Edits","TBD","Bug","Alt?","v27"];
+var calm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+var phone=window.matchMedia?matchMedia("(max-width:640px)"):{matches:false},hopped=false,timer=0;
+var W=0,state="idle",y=0,vy=0,notes=[],made=0,cleared=0,wait=0,run=0,last=0,raf=0,overAt=0,col={};
+
+function colors(){
+ var c=getComputedStyle(document.documentElement);
+ ["bg","ink","muted","line","accent"].forEach(function(k){col[k]=c.getPropertyValue("--"+k).trim()});
+ col.on=c.getPropertyValue("--on-accent").trim();
+}
+function size(){
+ var d=window.devicePixelRatio||1;W=cv.clientWidth;
+ cv.width=Math.round(W*d);cv.height=Math.round(H*d);ctx.setTransform(d,0,0,d,0,0);draw();
+}
+function speed(){return state==="demo"?300:230+cleared*11}
+function line(x1,y1,x2,y2,c,w){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()}
+function mouth(inset,ends,bend,c,w){
+ ctx.strokeStyle=c;ctx.lineWidth=w;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(PX+inset,ends);
+ ctx.quadraticCurveTo(PX+PW/2,bend,PX+PW-inset,ends);ctx.stroke();ctx.lineCap="butt";
+}
+function draw(){
+ ctx.clearRect(0,0,W,H);
+ line(0,GROUND+.5,W,GROUND+.5,col.muted,1);
+ for(var gx=-run%60;gx<W;gx+=60){line(gx,GROUND+9,gx+14,GROUND+9,col.line,2)}
+ ctx.font='13px "IBM Plex Mono",ui-monospace,monospace';ctx.textAlign="center";ctx.textBaseline="middle";
+ notes.forEach(function(n){
+  ctx.fillStyle=col.accent;ctx.fillRect(n.x,GROUND-n.h,n.w,n.h-7);
+  ctx.beginPath();ctx.moveTo(n.x+6,GROUND-8);ctx.lineTo(n.x+18,GROUND-8);ctx.lineTo(n.x+8,GROUND);ctx.fill();
+  ctx.fillStyle=col.on;ctx.fillText(n.t,n.x+n.w/2,GROUND-n.h+(n.h-7)/2+1);
+ });
+ /* the page: folded corner, two eyes, two legs */
+ var b=GROUND-7-y,t=b-PH+7,step=(state==="play"||state==="demo")&&y===0?Math.sin(run/9)*4:0;
+ line(PX+8,b-1,PX+8+step,b+7,col.ink,3);line(PX+18,b-1,PX+18-step,b+7,col.ink,3);
+ ctx.fillStyle=col.bg;ctx.strokeStyle=col.ink;ctx.lineWidth=2;ctx.lineJoin="round";
+ ctx.beginPath();ctx.moveTo(PX,t);ctx.lineTo(PX+PW-8,t);ctx.lineTo(PX+PW,t+8);ctx.lineTo(PX+PW,b);ctx.lineTo(PX,b);ctx.closePath();ctx.fill();ctx.stroke();
+ ctx.beginPath();ctx.moveTo(PX+PW-8,t);ctx.lineTo(PX+PW-8,t+8);ctx.lineTo(PX+PW,t+8);ctx.stroke();
+ if(state==="lost"){[9,17].forEach(function(e){line(PX+e-2,t+10,PX+e+2,t+14,col.ink,1.5);line(PX+e+2,t+10,PX+e-2,t+14,col.ink,1.5)})}
+ else{ctx.fillStyle=col.ink;var ey=state==="done"?t+8:t+10;ctx.fillRect(PX+8,ey,3,4);ctx.fillRect(PX+16,ey,3,4)}
+ /* On phones it smiles until it runs out of page, then gets a huge frown. */
+ if(state==="done")mouth(4,t+25,t+10,col.accent,3);
+ else if(phone.matches)mouth(6,t+17,t+27,col.ink,2);
+ else line(PX+6,t+20,PX+PW-6,t+20,state==="won"?col.accent:col.muted,2);
+}
+function show(msg,label){
+ $("msg").textContent=msg;$("score").textContent=cleared+" of "+GOAL+" cleared";
+ if(label)stage.setAttribute("aria-label",label);else stage.removeAttribute("aria-label");
+ stage.classList.toggle("playing",state==="play");
+}
+function go(){last=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)}
+function start(){
+ state="play";y=vy=0;notes=[];made=cleared=0;wait=.9;run=0;
+ show("","Jump");$("say").textContent="Game started";stage.focus({preventScroll:true});go();
+}
+function end(won){
+ state=won?"won":"lost";overAt=performance.now();
+ var m=won?"Approved. This page made it live!":"Sent back for revisions.";
+ show(m+" Play again?");$("say").textContent=m+" "+cleared+" of "+GOAL+" cleared.";
+}
+function pause(){if(state==="play"){state="paused";cancelAnimationFrame(raf);show("Paused. Press Space or tap to continue");draw()}}
+function jump(){if(y===0)vy=JUMP}
+function step(dt){
+ if(vy||y){y+=vy*dt;vy-=GRAV*dt;if(y<=0)y=vy=0}
+ if(state==="demo"){demo(dt);return}
+ if(state!=="play")return;
+ var v=speed();run+=v*dt;wait-=dt;
+ if(wait<=0&&made<GOAL){
+  var t=NOTES[Math.floor(Math.random()*NOTES.length)];
+  notes.push({t:t,x:W+10,w:t.length*8+12,h:30+Math.random()*6});made++;wait=1.15+Math.random()*.8;
+ }
+ for(var i=0;i<notes.length;i++){
+  var n=notes[i];n.x-=v*dt;
+  if(!n.ok&&PX+PW-4>n.x+3&&PX+4<n.x+n.w-3&&y<n.h-4){end(false);return}
+  if(!n.ok&&n.x+n.w<PX){n.ok=true;cleared++;$("score").textContent=cleared+" of "+GOAL+" cleared";if(cleared===GOAL){end(true);if(!calm)jump();return}}
+ }
+ notes=notes.filter(function(n){return n.x+n.w>-10});
+}
+/* The phone animation: three notes, each jump timed to land clear of the note. */
+function demo(dt){
+ var v=speed();run+=v*dt;wait-=dt;
+ if(wait<=0&&made<3){notes.push({t:NOTES[made],x:W+10,w:NOTES[made].length*8+12,h:32});made++;wait=1}
+ notes.forEach(function(n){
+  n.x-=v*dt;
+  if(!n.ok&&(n.x-PX-PW)/v<=(2*HOP/GRAV-(n.w+PW)/v)/2){n.ok=true;vy=HOP}
+ });
+ notes=notes.filter(function(n){return n.x+n.w>0});
+ if(made===3&&!notes.length)state="done";
+}
+function moving(){return state==="play"||state==="demo"||y||vy}
+function frame(now){
+ var dt=last?Math.min((now-last)/1000,.05):0;last=now;
+ for(;dt>0&&moving();dt-=.008)step(Math.min(dt,.008));
+ draw();
+ if(moving())raf=requestAnimationFrame(frame);
+}
+function press(){
+ if(state==="play")jump();
+ else if(state==="paused"){state="play";show("","Jump");stage.focus({preventScroll:true});go()}
+ else if(state==="idle"||performance.now()-overAt>500)start();
+}
+function isKey(e){return e.code==="Space"||e.key===" "||e.key==="ArrowUp"||e.key==="Enter"}
+stage.addEventListener("keydown",function(e){
+ if(e.key==="Escape"){pause();return}
+ if(!isKey(e)||e.ctrlKey||e.metaKey||e.altKey)return;
+ e.preventDefault();e.stopPropagation();if(!e.repeat)press();
+});
+stage.addEventListener("keyup",function(e){if(isKey(e))e.preventDefault()});
+/* Space also starts the game when nothing else is focused and the game is on screen. */
+document.addEventListener("keydown",function(e){
+ if(phone.matches||e.key!==" "||e.repeat||document.activeElement!==document.body)return;
+ var b=stage.getBoundingClientRect();if(b.top<0||b.bottom>innerHeight)return;
+ e.preventDefault();press();
+});
+/* Jump on touch down, but start on a full tap so scrolling past does not start it. */
+stage.addEventListener("pointerdown",function(e){if(state==="play"&&e.button===0)jump()});
+stage.addEventListener("click",function(e){if(state!=="play"||e.detail===0)press()});
+/* Safari drops focus from a button when it is clicked, which would pause the game. */
+stage.addEventListener("mousedown",function(e){e.preventDefault()});
+stage.addEventListener("blur",pause);window.addEventListener("blur",pause);
+document.addEventListener("visibilitychange",function(){if(document.hidden)pause()});
+window.addEventListener("resize",size);
+if(window.matchMedia){var dark=matchMedia("(prefers-color-scheme:dark)");if(dark.addEventListener)dark.addEventListener("change",function(){colors();draw()})}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){draw()});
+function layout(){
+ var small=phone.matches;
+ cancelAnimationFrame(raf);y=vy=0;notes=[];cleared=0;state="idle";show("Press Space or tap to play");
+ $("show").hidden=!small;$("game").hidden=small;$("page").classList.toggle("withgame",!small);
+ if(small)$("show").appendChild(cv);else stage.insertBefore(cv,$("msg"));
+ if(small&&calm)notes=[{t:"Typo",x:150,w:44,h:32}];
+ size();
+ clearTimeout(timer);
+ /* The phone animation replays each time the screen turns back to portrait. The hop beside the game happens once. */
+ if(calm||(!small&&hopped))return;
+ timer=setTimeout(function(){
+  if(state!=="idle")return;
+  if(small){state="demo";made=0;wait=0;run=0}else{hopped=true;vy=360}
+  go();
+ },700);
+}
+if(phone.addEventListener)phone.addEventListener("change",layout);
+/* Coming back with the Back button restores a finished page, so start again. */
+window.addEventListener("pageshow",function(e){if(e.persisted)layout()});
+colors();layout();
+})();
+</script>
 </body>
 </html>

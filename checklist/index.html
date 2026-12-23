@@ -18,6 +18,8 @@
 @media (prefers-color-scheme:dark){:root{--bg:#11171C;--ink:#E9ECE6;--muted:#9BA6AF;--line:#2A353D;--accent:#FF7A4D;--card:#182027;--on-accent:#11171C;color-scheme:dark}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 *{box-sizing:border-box}
+/* Stop iPhone Safari enlarging paragraphs in landscape. Pinch and page zoom still work. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:16.5px;line-height:1.6}
 .wrap{max-width:900px;margin:0 auto;padding:0 24px}
 h1,h2,h3{font-family:var(--fd);font-weight:700;line-height:1.1;letter-spacing:-.01em;margin:0}
