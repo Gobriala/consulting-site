@@ -19,6 +19,8 @@
   --font-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;color-scheme:light}
 @media (prefers-color-scheme:dark){:root{--bg:#11171C;--ink:#E9ECE6;--muted:#9BA6AF;--line:#2A353D;--accent:#FF7A4D;--on-accent:#11171C;color-scheme:dark}}
 *{box-sizing:border-box}
+/* Stop iPhone Safari enlarging paragraphs in landscape. Pinch and page zoom still work. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
