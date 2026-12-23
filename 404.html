@@ -80,7 +80,7 @@ footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-s
 </main>
 <footer><div class="wrap">Anthony Gobrial, web producer / web publisher</div></footer>
 <script>
-/* A small jumping game. Phones get a short animation of it instead, which plays once in under 5 seconds.
+/* A small jumping game. Phones get a short animation of it instead, which stops by itself in under 5 seconds.
    With reduced motion on, nothing moves until someone starts the game, and phones show a still picture. */
 (function(){
 var $=function(id){return document.getElementById(id)};
@@ -89,7 +89,7 @@ if(!ctx)return;
 var GOAL=10,H=180,GROUND=146,PX=36,PW=26,PH=34,GRAV=2100,JUMP=640,HOP=540; /* HOP: the lower jump on phones, clear of the 404 above */
 var NOTES=["Typo","Legal","Edits","TBD","Bug","Alt?","v27"];
 var calm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
-var phone=window.matchMedia?matchMedia("(max-width:640px)"):{matches:false},shown=false;
+var phone=window.matchMedia?matchMedia("(max-width:640px)"):{matches:false},hopped=false,timer=0;
 var W=0,state="idle",y=0,vy=0,notes=[],made=0,cleared=0,wait=0,run=0,last=0,raf=0,overAt=0,col={};
 
 function colors(){
@@ -216,15 +216,18 @@ function layout(){
  if(small)$("show").appendChild(cv);else stage.insertBefore(cv,$("msg"));
  if(small&&calm)notes=[{t:"Typo",x:150,w:44,h:32}];
  size();
- if(calm||shown)return;
- shown=true;
- setTimeout(function(){
+ clearTimeout(timer);
+ /* The phone animation replays each time the screen turns back to portrait. The hop beside the game happens once. */
+ if(calm||(!small&&hopped))return;
+ timer=setTimeout(function(){
   if(state!=="idle")return;
-  if(phone.matches){state="demo";made=0;wait=0;run=0}else vy=360;
+  if(small){state="demo";made=0;wait=0;run=0}else{hopped=true;vy=360}
   go();
  },700);
 }
 if(phone.addEventListener)phone.addEventListener("change",layout);
+/* Coming back with the Back button restores a finished page, so start again. */
+window.addEventListener("pageshow",function(e){if(e.persisted)layout()});
 colors();layout();
 })();
 </script>
