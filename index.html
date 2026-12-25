@@ -59,11 +59,13 @@
 @font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Bricolage Fallback";src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Bold"),local("Liberation Sans Bold");font-weight:500 700;size-adjust:98%;ascent-override:102.4%;descent-override:29.7%;line-gap-override:0%}
+@font-face{font-family:"Plex Fallback";src:local("Arial"),local("ArialMT"),local("Helvetica"),local("Liberation Sans");font-weight:400;size-adjust:100.8%;ascent-override:101.7%;descent-override:27.3%;line-gap-override:0%}
 /* Layout idea: left-aligned editorial column, mono production labels, one launch-pipeline strip, case studies as ruled rows. */
 :root{
   --bg:#F2F3EF; --ink:#16202B; --muted:#56626E; --line:#D3D8D1; --accent:#C93A15; --card:#FAFAF7;
-  --font-display:"Bricolage Grotesque",system-ui,sans-serif;
-  --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-display:"Bricolage Grotesque","Bricolage Fallback",system-ui,sans-serif;
+  --font-body:"IBM Plex Sans","Plex Fallback",system-ui,-apple-system,"Segoe UI",sans-serif;
   --font-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
   --on-accent:#FFFFFF; --header-h:73px;
   color-scheme:light;
@@ -118,7 +120,7 @@ nav a[aria-current="true"]{color:var(--ink);border-bottom-color:var(--accent)}
 @media (max-width:640px){:root{--sec:64px}}
 .hero{padding:72px 0 var(--sec);overflow:hidden}
 .hero .mono{margin:0 0 24px}
-.hero h1{font-size:clamp(38px,6.2vw,72px);max-width:15ch}
+.hero h1{font-size:clamp(38px,6.2vw,72px);max-width:9.675em}
 .hero h1 em{font-style:normal;color:var(--accent)}
 .hero p.lede{max-width:60ch;font-size:19px;line-height:1.65;margin:28px 0 0;color:var(--ink)}
 .herogrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:0 56px;align-items:center}
@@ -167,18 +169,16 @@ nav a[aria-current="true"]{color:var(--ink);border-bottom-color:var(--accent)}
 .node .rev i{font-style:normal;display:inline-block;margin-right:6px;color:var(--accent);font-size:18px;line-height:1;vertical-align:-2px}
 .node.live .dot{box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent)}
 /* Animation plays once when the strip scrolls into view, then stays lit. Without JS or with reduced motion, everything is shown lit. */
-.flow.armed .node{opacity:.35}
+.flow.armed .node :is(.k,b,.d,.rev){transform:translateY(8px)}
 .flow.armed .dot{background:var(--card);border-color:var(--line)}
 .flow.armed .node::after{transform:scaleX(0)}
-.flow.go .node{animation:nodeIn .5s ease forwards;animation-delay:calc(var(--i)*var(--step))}
+.flow.go .node :is(.k,b,.d,.rev){animation:txtIn .5s ease forwards;animation-delay:calc(var(--i)*var(--step))}
 .flow.go .dot{animation:dotIn .4s ease forwards;animation-delay:calc(var(--i)*var(--step))}
 .flow.go .node::after{animation:segX var(--step) linear forwards;animation-delay:calc(var(--i)*var(--step) + .3s)}
-.flow.go .rev{animation:pulse .6s ease both;animation-delay:calc(var(--i)*var(--step) + .5s)}
-@keyframes nodeIn{to{opacity:1}}
+@keyframes txtIn{to{transform:none}}
 @keyframes dotIn{to{background:var(--accent);border-color:var(--accent)}}
 @keyframes segX{to{transform:scaleX(1)}}
 @keyframes segY{to{transform:scaleY(1)}}
-@keyframes pulse{0%{opacity:.4}100%{opacity:1}}
 @media (max-width:979px){
   .steps{grid-template-columns:1fr}
   .node{padding:0 0 30px 40px}
@@ -190,7 +190,7 @@ nav a[aria-current="true"]{color:var(--ink);border-bottom-color:var(--accent)}
   .flow.go .node::after{animation-name:segY}
 }
 @media (prefers-reduced-motion:reduce){
-  .flow.armed .node{opacity:1}
+  .flow.armed .node :is(.k,b,.d,.rev){transform:none}
   .flow.armed .dot{background:var(--accent);border-color:var(--accent)}
   .flow.armed .node::after{transform:none}
   }
@@ -467,7 +467,7 @@ h2{font-size:18pt!important}
 h3{font-size:14pt!important}
 .pipe,.pipe .wrap{background:none}
 .pipe .wrap,.work .wrap,.tool .wrap,.contact .wrap{padding-top:16px!important;padding-bottom:16px!important}
-.steps{gap:0 10px}.flow.armed .node{opacity:1}.flow.armed .dot{background:var(--accent);border-color:var(--accent)}.flow.armed .node::after{transform:none}
+.steps{gap:0 10px}.flow.armed .node :is(.k,b,.d,.rev){transform:none}.flow.armed .dot{background:var(--accent);border-color:var(--accent)}.flow.armed .node::after{transform:none}
 .case{padding:18px 0!important;break-inside:avoid;page-break-inside:avoid}
 .case dl{gap:12px 24px;margin-top:14px}
 h1,h2,h3,dt,.mono{break-after:avoid;page-break-after:avoid}
