@@ -87,7 +87,21 @@ a{color:inherit}
 h1,h2,h3{font-family:var(--font-display);text-wrap:balance;margin:0;line-height:1.08;font-weight:700}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a40dfc4630b642d598da07690d8bc518"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- Cloudflare Web Analytics (owner opt-out: visit /?notrack=1 once per browser to stop counting it, /?notrack=0 to resume) --><script>
+(function(){
+  try{
+    var p=new URLSearchParams(location.search).get('notrack');
+    if(p==='1')localStorage.setItem('notrack','1');
+    if(p==='0')localStorage.removeItem('notrack');
+    if(localStorage.getItem('notrack'))return;
+  }catch(e){}
+  var s=document.createElement('script');
+  s.defer=true;
+  s.src='https://static.cloudflareinsights.com/beacon.min.js';
+  s.setAttribute('data-cf-beacon','{"token": "a40dfc4630b642d598da07690d8bc518"}');
+  document.head.appendChild(s);
+})();
+</script><!-- End Cloudflare Web Analytics -->
 </head>
 <body>
 
