@@ -283,6 +283,42 @@ nav a[aria-current="true"]{color:var(--ink);border-bottom-color:var(--accent)}
 </section>
 
 <style>
+.xfer{padding:var(--sec) 0;border-top:1px solid var(--line)}
+.xfer h2{font-size:clamp(28px,4vw,40px);margin:12px 0 18px}
+.xfer .intro{max-width:62ch;color:var(--muted);margin:0 0 44px}
+.xfer .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 56px;padding:24px 0;border-top:1px solid var(--line)}
+.xfer .row:last-child{border-bottom:1px solid var(--line)}
+.xfer .k{font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.xfer .k.acc{color:var(--accent)}
+.xfer .now{font-family:var(--font-display);font-weight:700;font-size:20px;line-height:1.3;margin:0}
+.xfer .tech{margin:0;max-width:52ch}
+@media (max-width:760px){.xfer .row{grid-template-columns:1fr}}
+</style>
+<section class="xfer" id="tech-team" aria-labelledby="xfer-h">
+  <div class="wrap">
+    <p class="mono">In a tech team</p>
+    <h2 id="xfer-h">How this transfers to a tech team.</h2>
+    <p class="intro">Regulated teams review before they ship. Tech teams ship fast and need the same guardrails at speed. This is how the two line up.</p>
+    <div class="row">
+      <div><p class="k">What I do now</p><p class="now">Medical, legal and regulatory review of web content</p></div>
+      <div><p class="k acc">What it means in tech</p><p class="tech">Release approvals and change control for the marketing site and help content.</p></div>
+    </div>
+    <div class="row">
+      <div><p class="k">What I do now</p><p class="now">QA and accessibility checks before every launch</p></div>
+      <div><p class="k acc">What it means in tech</p><p class="tech">A release checklist for web pages, with cross-device testing and accessibility checks built into the publish step.</p></div>
+    </div>
+    <div class="row">
+      <div><p class="k">What I do now</p><p class="now">Metadata and asset governance</p></div>
+      <div><p class="k acc">What it means in tech</p><p class="tech">Clean content models and a tidy digital asset library, so teams can find and reuse content instead of rebuilding it.</p></div>
+    </div>
+    <div class="row">
+      <div><p class="k">What I do now</p><p class="now">Intake and tracking across teams</p></div>
+      <div><p class="k acc">What it means in tech</p><p class="tech">A single request queue with owners and deadlines, in Jira or Asana, that product, marketing and design all use.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
 .work{padding:var(--sec) 0 40px}
 .work h2{font-size:clamp(30px,4.4vw,46px);margin:12px 0 20px}
 .work .intro{max-width:62ch;color:var(--muted);margin:0 0 56px}
