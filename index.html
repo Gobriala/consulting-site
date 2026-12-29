@@ -144,10 +144,13 @@ nav a[aria-current="true"]{color:var(--ink);border-bottom-color:var(--accent)}
 .herogrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:0 56px;align-items:center}
 .portrait{margin:0;transform:translateY(-30px);align-self:center;max-width:430px;justify-self:end}
 .portrait img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line,rgba(128,128,128,.25))}
-@media (max-width:760px){.hero{padding:56px 0 var(--sec)}.herogrid{grid-template-columns:1fr;gap:0}.portrait{max-width:360px;margin-top:40px;justify-self:start}}
-.hero .facts{display:flex;flex-wrap:wrap;gap:12px 28px;margin:32px 0 0;padding:0;list-style:none}
-.hero .facts li{font-family:var(--font-mono);font-size:13.5px;color:var(--muted)}
-.hero .facts b{color:var(--ink);font-weight:500}
+@media (max-width:760px){.hero{padding:56px 0 var(--sec)}.herogrid{grid-template-columns:1fr;gap:0}.portrait{max-width:360px;margin-top:48px;transform:none;justify-self:start}}
+.hero .avail{margin:24px 0 0;font-family:var(--font-mono);font-size:13.5px;color:var(--muted)}
+.hero .avail b{color:var(--ink);font-weight:500}
+.hero .hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 24px;max-width:560px;margin:32px 0 0;padding:24px 0 0;border-top:1px solid var(--line)}
+.hero .hstats div{min-width:0}
+.hero .hstats dt{font-family:var(--font-display);font-weight:700;font-size:clamp(26px,5vw,32px);line-height:1;letter-spacing:-.02em;color:var(--ink)}
+.hero .hstats dd{margin:6px 0 0;font-family:var(--font-mono);font-size:12.5px;line-height:1.4;color:var(--muted)}
 </style>
 <main id="top">
 <section class="hero" aria-labelledby="h1">
@@ -160,10 +163,12 @@ nav a[aria-current="true"]{color:var(--ink);border-bottom-color:var(--accent)}
       <a class="btn primary" href="#contact">Get in touch</a>
       <a class="btn" href="Anthony-Gobrial-Resume.pdf" download>Download resume<span class="sr"> (PDF)</span></a>
     </div>
-    <ul class="facts">
-      <li><b>17</b> years in marketing and digital production</li>
-      <li><b>Webflow</b> and <b>AEM</b> production · Asana · HTML/CSS</li>
-    </ul>
+    <p class="avail"><b>Open to roles</b> · hybrid or remote</p>
+    <dl class="hstats">
+      <div><dt>30%</dt><dd>increase in asset utilization</dd></div>
+      <div><dt>4</dt><dd>pharma sites migrated</dd></div>
+      <div><dt>2</dt><dd>geo-targeted versions launched</dd></div>
+    </dl>
     </div>
     <figure class="portrait"><picture><source srcset="headshot.webp" type="image/webp"><img src="headshot.jpg" alt="Portrait of Anthony Gobrial, web producer, smiling in a navy blazer and light blue shirt" width="800" height="800" fetchpriority="high" decoding="async"></picture></figure>
   </div>
@@ -364,7 +369,8 @@ nav a[aria-current="true"]{color:var(--ink);border-bottom-color:var(--accent)}
 .how article .n{margin:0 0 6px;font-family:var(--font-mono);font-size:12.5px;letter-spacing:.06em;color:var(--accent)}
 .how h3{font-size:20px;margin:0 0 8px}
 .how article p{margin:0;max-width:52ch;color:var(--muted)}
-.how article:nth-last-child(-n+2){margin-bottom:0}
+.how article:last-child{margin-bottom:0}
+@media (min-width:761px){.how article:nth-last-child(2){margin-bottom:0}}
 .how article p.tt{padding-top:12px;border-top:1px solid var(--line);color:var(--ink);font-size:15px}
 .how article p:not(.n):not(.tt){margin-bottom:14px}
 .how article p.tt span{display:block;margin-bottom:4px;font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
