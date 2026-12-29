@@ -145,9 +145,12 @@ nav a[aria-current="true"]{color:var(--ink);border-bottom-color:var(--accent)}
 .portrait{margin:0;transform:translateY(-30px);align-self:center;max-width:430px;justify-self:end}
 .portrait img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line,rgba(128,128,128,.25))}
 @media (max-width:760px){.hero{padding:56px 0 var(--sec)}.herogrid{grid-template-columns:1fr;gap:0}.portrait{max-width:360px;margin-top:40px;justify-self:start}}
-.hero .facts{display:flex;flex-wrap:wrap;gap:12px 28px;margin:32px 0 0;padding:0;list-style:none}
-.hero .facts li{font-family:var(--font-mono);font-size:13.5px;color:var(--muted)}
-.hero .facts b{color:var(--ink);font-weight:500}
+.hero .avail{margin:24px 0 0;font-family:var(--font-mono);font-size:13.5px;color:var(--muted)}
+.hero .avail b{color:var(--ink);font-weight:500}
+.hero .hstats{display:flex;flex-wrap:wrap;gap:20px 40px;margin:32px 0 0;padding:24px 0 0;border-top:1px solid var(--line)}
+.hero .hstats div{min-width:0}
+.hero .hstats dt{font-family:var(--font-display);font-weight:700;font-size:32px;line-height:1;letter-spacing:-.02em;color:var(--ink)}
+.hero .hstats dd{margin:6px 0 0;max-width:15ch;font-family:var(--font-mono);font-size:12.5px;line-height:1.4;color:var(--muted)}
 </style>
 <main id="top">
 <section class="hero" aria-labelledby="h1">
@@ -160,10 +163,12 @@ nav a[aria-current="true"]{color:var(--ink);border-bottom-color:var(--accent)}
       <a class="btn primary" href="#contact">Get in touch</a>
       <a class="btn" href="Anthony-Gobrial-Resume.pdf" download>Download resume<span class="sr"> (PDF)</span></a>
     </div>
-    <ul class="facts">
-      <li><b>17</b> years in marketing and digital production</li>
-      <li><b>Webflow</b> and <b>AEM</b> production · Asana · HTML/CSS</li>
-    </ul>
+    <p class="avail"><b>Open to roles</b> · hybrid or remote on Eastern time</p>
+    <dl class="hstats">
+      <div><dt>30%</dt><dd>increase in asset utilization</dd></div>
+      <div><dt>4</dt><dd>pharma sites migrated</dd></div>
+      <div><dt>2</dt><dd>geo-targeted versions launched</dd></div>
+    </dl>
     </div>
     <figure class="portrait"><picture><source srcset="headshot.webp" type="image/webp"><img src="headshot.jpg" alt="Portrait of Anthony Gobrial, web producer, smiling in a navy blazer and light blue shirt" width="800" height="800" fetchpriority="high" decoding="async"></picture></figure>
   </div>
