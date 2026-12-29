@@ -244,6 +244,8 @@ nav a[aria-current="true"]{color:var(--ink);border-bottom-color:var(--accent)}
 .how article{padding:26px 0;border-top:1px solid var(--line)}
 .how h3{font-size:20px;margin:0 0 8px}
 .how article p{margin:0;max-width:52ch;color:var(--muted)}
+.how article p.tt{margin-top:12px;color:var(--ink,#16202B);font-size:15px}
+.how article p.tt span{display:block;margin-bottom:2px;font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
 @media (max-width:760px){.how .grid{grid-template-columns:1fr}}
 .how .mytool{margin-top:48px;padding:4px 0 4px 20px;border-left:4px solid var(--accent)}
 .how .mytool .mono{margin:0}
@@ -259,18 +261,22 @@ nav a[aria-current="true"]{color:var(--ink);border-bottom-color:var(--accent)}
       <article>
         <h3>Review protects the work</h3>
         <p>I believe in rigorous review. Medical, legal and regulatory sign-off keeps a deliverable from creating risk for the company or for me. In pharma, I learned and followed new production processes during a change-management effort.</p>
+        <p class="tt"><span>In a tech team</span> Release approvals and change control for the marketing site and help content.</p>
       </article>
       <article>
         <h3>One flow, start to finish</h3>
         <p>I helped standardize how a web project moves: sponsor and subject matter expert, then the studio for design and copy, legal and compliance for review, engineers to develop and author the pages, and me to make Webflow page updates and publish the site once approved.</p>
+        <p class="tt"><span>In a tech team</span> A single request queue with owners and deadlines, in Jira or Asana, that product, marketing and design all use.</p>
       </article>
       <article>
         <h3>Everyone on the same page</h3>
         <p>I build strong relationships with production teams and stakeholders, so everyone agrees on what is being delivered before work starts and again before it ships.</p>
+        <p class="tt"><span>In a tech team</span> Clear intake and sign-off points, so product, design and engineering agree on scope before work starts.</p>
       </article>
       <article>
         <h3>Checked before and after launch</h3>
         <p>QA, UAT and accessibility checks come before release. After launch, I stay on for hypercare and fixes.</p>
+        <p class="tt"><span>In a tech team</span> A release checklist for web pages, with cross-device testing and accessibility checks built into the publish step.</p>
       </article>
     </div>
     <div class="mytool">
@@ -278,42 +284,6 @@ nav a[aria-current="true"]{color:var(--ink);border-bottom-color:var(--accent)}
       <h3>A production checklist for every page</h3>
       <p>I built this to keep every page on track from request to launch and after. It has six phases with four checkpoints before the key handoffs, and a lighter version for small updates. Your projects save in your browser, and you can print any of them to PDF.</p>
       <a class="btn" href="/checklist/">Open the checklist</a>
-    </div>
-  </div>
-</section>
-
-<style>
-.xfer{padding:var(--sec) 0;border-top:1px solid var(--line)}
-.xfer h2{font-size:clamp(28px,4vw,40px);margin:12px 0 18px}
-.xfer .intro{max-width:62ch;color:var(--muted);margin:0 0 44px}
-.xfer .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 56px;padding:24px 0;border-top:1px solid var(--line)}
-.xfer .row:last-child{border-bottom:1px solid var(--line)}
-.xfer .k{font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
-.xfer .k.acc{color:var(--accent)}
-.xfer .now{font-family:var(--font-display);font-weight:700;font-size:20px;line-height:1.3;margin:0}
-.xfer .tech{margin:0;max-width:52ch}
-@media (max-width:760px){.xfer .row{grid-template-columns:1fr}}
-</style>
-<section class="xfer" id="tech-team" aria-labelledby="xfer-h">
-  <div class="wrap">
-    <p class="mono">In a tech team</p>
-    <h2 id="xfer-h">How this transfers to a tech team.</h2>
-    <p class="intro">Regulated teams review before they ship. Tech teams ship fast and need the same guardrails at speed. This is how the two line up.</p>
-    <div class="row">
-      <div><p class="k">What I do now</p><p class="now">Medical, legal and regulatory review of web content</p></div>
-      <div><p class="k acc">What it means in tech</p><p class="tech">Release approvals and change control for the marketing site and help content.</p></div>
-    </div>
-    <div class="row">
-      <div><p class="k">What I do now</p><p class="now">QA and accessibility checks before every launch</p></div>
-      <div><p class="k acc">What it means in tech</p><p class="tech">A release checklist for web pages, with cross-device testing and accessibility checks built into the publish step.</p></div>
-    </div>
-    <div class="row">
-      <div><p class="k">What I do now</p><p class="now">Metadata and asset governance</p></div>
-      <div><p class="k acc">What it means in tech</p><p class="tech">Clean content models and a tidy digital asset library, so teams can find and reuse content instead of rebuilding it.</p></div>
-    </div>
-    <div class="row">
-      <div><p class="k">What I do now</p><p class="now">Intake and tracking across teams</p></div>
-      <div><p class="k acc">What it means in tech</p><p class="tech">A single request queue with owners and deadlines, in Jira or Asana, that product, marketing and design all use.</p></div>
     </div>
   </div>
 </section>
